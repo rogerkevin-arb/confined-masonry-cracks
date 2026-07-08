@@ -367,7 +367,7 @@ if subcampo == "Close-range images":
         ax_width.scatter(max_idx[1], max_idx[0], color='white', s=80, edgecolors='black', label='Max Width')
         ax_width.set_title("Crack width map")
         ax_width.axis('off')
-        plt.colorbar(im, ax=ax_width, fraction=0.046, pad=0.04, label='Width (píxeles)')
+        plt.colorbar(im, ax=ax_width, fraction=0.046, pad=0.04, label='Width (Pixels)')
         ax_width.legend()
 
         buf_width = io.BytesIO()
