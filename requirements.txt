@@ -5,3 +5,4 @@ tensorflow==2.20.0
 opencv-python-headless
 matplotlib
 scikit-image
+psutil
