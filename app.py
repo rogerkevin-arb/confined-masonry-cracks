@@ -28,7 +28,7 @@ def check_memory(limit_mb=2200):
     ram_mb = process.memory_info().rss / 1024**2
 
     if ram_mb > limit_mb:
-        st.warning(f"🚨 Reiniciando app por exceso de memoria...")
+        st.warning(f"🚨 Restarting app due to excessive memory usage...")
 
         # 1. limpiar cachés de Streamlit
         st.cache_data.clear()
@@ -54,12 +54,12 @@ def mostrar_memoria():
     proceso = psutil.Process(os.getpid())
     ram_mb = proceso.memory_info().rss / 1024**2
 
-    st.sidebar.write(f"🧠 RAM usada: {ram_mb:.0f} MB")
+    st.sidebar.write(f"🧠 RAM Used: {ram_mb:.0f} MB")
 
     if ram_mb > 1600:
-        st.sidebar.error("⚠️ Muy cerca del límite")
+        st.sidebar.error("⚠️ Near limit")
     elif ram_mb > 600:
-        st.sidebar.warning("Cuidado con la memoria")
+        st.sidebar.warning("Memory alert")
 
     return ram_mb
     
@@ -398,7 +398,7 @@ if subcampo == "Close-range images":
         # SECCIÓN 3
         # ==================================================
         st.markdown("---")
-        st.markdown("### Estimación automática de ancho de grieta")
+        st.markdown("### Automatic crack width estimation")
 
         metodo1, metodo2 = st.columns(2)
 
@@ -771,7 +771,7 @@ elif subcampo == "Long-distance images":
         with metodo1:
             st.markdown("#### Method 1: Using a Green Template Attached to the Wall")
             if not usar_escala_verde:
-                st.info("Detección de escala verde desactivada")
+                st.info("Green scale detection disabled")
             elif escala_detectada and mm_per_pixel:
                 mean_mm = mean_width * mm_per_pixel
                 max_mm = max_width * mm_per_pixel
