@@ -468,14 +468,14 @@ if subcampo == "Close-range images":
 
             with col1:
                 st.image(
-                    "tabla1.png",
+                    "Table1.png",
                     caption="Seismic Damage Scale for Confined Masonry Structures",
                     use_container_width=True
                 )
 
             with col2:
                 st.image(
-                    "tabla2.png",
+                    "Table2.png",
                     caption="BRE Digest 251 – Assessment of Damage in Low-Rise Buildings Due to Progressive Foundation Movement",
                     use_container_width=True
                 )
@@ -810,9 +810,9 @@ elif subcampo == "Long-distance images":
 
             col1, col2 = st.columns(2)
             with col1:
-                st.image("tabla1.png", caption="Seismic Damage Scale for Confined Masonry",use_container_width=True)
+                st.image("Table1.png", caption="Seismic Damage Scale for Confined Masonry",use_container_width=True)
             with col2:
-                st.image("tabla2.png", caption="BRE Digest 251 – Assessment of Damage in Low-Rise Buildings with Particular Reference to Progressive Foundation Movement",use_container_width=True)
+                st.image("Table2.png", caption="BRE Digest 251 – Assessment of Damage in Low-Rise Buildings with Particular Reference to Progressive Foundation Movement",use_container_width=True)
 
         st.markdown("---")
         st.markdown("#### References Used for the Diagnostic Tables")
