@@ -95,36 +95,74 @@ def cargar_clasificador_grieta():
 # ==================================================
 
 def make_gradcam_heatmap(img_array, model, last_conv_layer_name):
+
+    img_array = tf.convert_to_tensor(img_array, dtype=tf.float32)
+
     grad_model = tf.keras.models.Model(
-        [model.inputs],
-        [model.get_layer(last_conv_layer_name).output, model.output]
+        inputs=model.inputs,
+        outputs=[
+            model.get_layer(last_conv_layer_name).output,
+            model.layers[-1].input
+        ]
     )
 
     with tf.GradientTape() as tape:
-        conv_outputs, predictions = grad_model(img_array)
-        loss = predictions[:, 0]
+        tape.watch(img_array)
+
+        conv_outputs, features = grad_model(
+            img_array, training=False
+        )
+
+        # Obtener logits antes de la sigmoide
+        last_layer = model.layers[-1]
+        logits = tf.matmul(features, last_layer.kernel)
+
+        if last_layer.use_bias:
+            logits = logits + last_layer.bias
+
+        loss = logits[:, 0]
 
     grads = tape.gradient(loss, conv_outputs)
+
     pooled_grads = tf.reduce_mean(grads, axis=(0, 1, 2))
 
     conv_outputs = conv_outputs[0]
-    heatmap = conv_outputs @ pooled_grads[..., tf.newaxis]
-    heatmap = tf.squeeze(heatmap)
+
+    heatmap = tf.reduce_sum(
+        conv_outputs * pooled_grads, axis=-1
+    )
 
     heatmap = tf.maximum(heatmap, 0)
-    heatmap = tf.math.divide_no_nan(heatmap, tf.reduce_max(heatmap))
+
+    heatmap = tf.math.divide_no_nan(
+        heatmap, tf.reduce_max(heatmap)
+    )
 
     return heatmap.numpy()
 
 
 def overlay_gradcam(img, heatmap, alpha=0.4):
-    heatmap = cv2.resize(heatmap, (img.shape[1], img.shape[0]))
-    heatmap = np.uint8(255 * heatmap)
-    heatmap = cv2.applyColorMap(heatmap, cv2.COLORMAP_JET)
-    overlay = cv2.addWeighted(img, 1 - alpha, heatmap, alpha, 0)
 
-    overlay = cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB)
+    heatmap = cv2.resize(
+        heatmap, (img.shape[1], img.shape[0])
+    )
+
+    heatmap = np.uint8(255 * np.clip(heatmap, 0, 1))
+
+    heatmap = cv2.applyColorMap(
+        heatmap, cv2.COLORMAP_JET
+    )
+
+    heatmap = cv2.cvtColor(
+        heatmap, cv2.COLOR_BGR2RGB
+    )
+
+    overlay = cv2.addWeighted(
+        img, 1 - alpha, heatmap, alpha, 0
+    )
+
     return overlay
+
 
 # ==================================================
 # FUNCIONES PARA FOTOS TOMADAS A MAYOR DISTANCIA
