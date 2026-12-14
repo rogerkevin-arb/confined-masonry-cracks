@@ -111,7 +111,8 @@ def make_gradcam_heatmap(img_array, model, last_conv_layer_name):
     heatmap = conv_outputs @ pooled_grads[..., tf.newaxis]
     heatmap = tf.squeeze(heatmap)
 
-    heatmap = tf.maximum(heatmap, 0) / tf.math.reduce_max(heatmap)
+    heatmap = tf.maximum(heatmap, 0)
+    heatmap = tf.math.divide_no_nan(heatmap, tf.reduce_max(heatmap))
 
     return heatmap.numpy()
 
